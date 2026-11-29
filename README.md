@@ -6,9 +6,9 @@ Aquí cargaré todos los agentes que vaya creando para poder usarlos en cualquie
 
 | Agente | Para qué sirve | Herramientas |
 |---|---|---|
-| `lector` | Lee carpetas y PDF y devuelve datos exactos con la ruta de cada uno | Read, Grep, Glob |
+| `lector` | Lee carpetas y PDF y devuelve datos exactos con la ruta de cada uno (solo lectura, usa el mapa privado del Mac) | Read, Grep, Glob |
 | `verificador` | Comprueba datos solo en fuentes oficiales; si no hay, «NO CONFIRMADO» (solo lectura, usa `fuentes-fiables.md`) | WebSearch, WebFetch, Read, Glob |
-| `auditor` | Revisión en frío: fallos graves, lo que sobra y veredicto LISTO / NO SALE TODAVÍA | Read, Grep, Glob |
+| `auditor` | Revisión en frío: fallos graves, lo que sobra y veredicto LISTO / NO SALE TODAVÍA (solo lectura, usa `errores-repetidos.md`) | Read, Grep, Glob |
 
 ## Instalar en el Mac (una sola vez)
 
@@ -31,9 +31,17 @@ Escribe `@` y elige `@agent-lector`, `@agent-verificador` o `@agent-auditor`, o 
 
 `fuentes-fiables.md` guarda las fuentes oficiales que han funcionado y las normas ya verificadas, con su fecha. El verificador lo lee, pero no lo modifica: propone las líneas nuevas en la sección «PARA GUARDAR EN fuentes-fiables.md» de su respuesta, y se añaden con un commit.
 
+## Registro de errores repetidos
+
+`errores-repetidos.md` guarda los tipos de error que se repiten, sin datos privados. El auditor lo lee, pero no lo modifica: propone las filas nuevas en la sección «PARA GUARDAR EN errores-repetidos.md» de su respuesta.
+
+## Mapa de documentos (privado, solo en el Mac)
+
+El lector usa `~/.claude/mapa-documentos.md`, que **solo existe en tu Mac** y nunca se sube a este repositorio: está en `.gitignore`. El lector propone las líneas nuevas en «PARA GUARDAR EN mapa-documentos.md», y las añades tú o me pides que lo haga en una sesión de Claude desktop.
+
 ## Nota sobre la memoria
 
-Cada agente guarda lo aprendido en `~/.claude/agent-memory/<nombre>/`. En el Mac esa memoria se conserva; en cloud se pierde al cerrar cada sesión. Este repositorio es público: no guardes aquí datos privados.
+Los agentes no usan la memoria automática (`memory`), porque en cloud no funcionaba. Lo que deben recordar está en los registros de arriba. Este repositorio es público: no guardes aquí datos privados.
 
 ## Añadir un agente nuevo
 
