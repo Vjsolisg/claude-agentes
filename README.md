@@ -7,7 +7,7 @@ Aquí cargaré todos los agentes que vaya creando para poder usarlos en cualquie
 | Agente | Para qué sirve | Herramientas |
 |---|---|---|
 | `lector` | Lee carpetas y PDF y devuelve datos exactos con la ruta de cada uno | Read, Grep, Glob |
-| `verificador` | Comprueba datos solo en fuentes oficiales; si no hay, «NO CONFIRMADO» | WebSearch, WebFetch, Read |
+| `verificador` | Comprueba datos solo en fuentes oficiales; si no hay, «NO CONFIRMADO» (solo lectura, usa `fuentes-fiables.md`) | WebSearch, WebFetch, Read, Glob |
 | `auditor` | Revisión en frío: fallos graves, lo que sobra y veredicto LISTO / NO SALE TODAVÍA | Read, Grep, Glob |
 
 ## Instalar en el Mac (una sola vez)
@@ -26,6 +26,10 @@ El script de arranque del entorno cloud copia `agents/*.md` a `~/.claude/agents/
 ## Cómo llamarlos
 
 Escribe `@` y elige `@agent-lector`, `@agent-verificador` o `@agent-auditor`, o pídelo con palabras («usa el verificador para…»).
+
+## Registro de fuentes fiables
+
+`fuentes-fiables.md` guarda las fuentes oficiales que han funcionado y las normas ya verificadas, con su fecha. El verificador lo lee, pero no lo modifica: propone las líneas nuevas en la sección «PARA GUARDAR EN fuentes-fiables.md» de su respuesta, y se añaden con un commit.
 
 ## Nota sobre la memoria
 
